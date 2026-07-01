@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Posts</title>
+  <link rel="stylesheet" href="../css/header.css" />
+  <link rel="stylesheet" href="../css/posts.css" />
+</head>
+
+<body>
+  <header class="header">
+    <h1 class="header-title">아무 말 대잔치</h1>
+
+    <button id="profile-menu-btn" class="profile-menu-btn" type="button">
+      <img id="header-profile-image" src="../assets/default-profile.png" alt="프로필 이미지" />
+    </button>
+
+    <nav id="profile-dropdown" class="profile-dropdown">
+      <a href="./edit-profile.html">회원정보수정</a>
+      <a href="./edit-password.html">비밀번호수정</a>
+      <button id="logout-btn" type="button">로그아웃</button>
+    </nav>
+  </header>
+
+  <main class="posts-page">
+    <section class="intro-section">
+      <h2>
+        안녕하세요,<br />
+        아무 말 대잔치 <strong>게시판</strong> 입니다.
+      </h2>
+
+      <button id="write-post-btn" class="write-post-btn" type="button">
+        게시글 작성
+      </button>
+    </section>
+
+    <section id="post-list" class="post-list"></section>
+
+    <template id="post-card-template">
+      <article class="post-card">
+        <button class="post-link" type="button">
+          <div class="post-content">
+            <div class="post-title-row">
+              <h3 class="post-title"></h3>
+              <time class="post-date"></time>
+            </div>
+
+            <p class="post-stats">
+              좋아요 <span class="like-count">0</span>
+              댓글 <span class="comment-count">0</span>
+              조회수 <span class="view-count">0</span>
+            </p>
+          </div>
+
+          <div class="post-author">
+            <img class="author-profile-image" src="" alt="작성자 프로필 이미지" />
+            <strong class="author"></strong>
+          </div>
+        </button>
+      </article>
+    </template>
+  </main>
+
+  <script type="module" src="../js/posts.js"></script>
+</body>
+
+</html>

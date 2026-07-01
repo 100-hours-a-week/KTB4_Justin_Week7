@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>post</title>
+    <link rel="stylesheet" href="../css/header.css" />
+    <link rel="stylesheet" href="../css/post.css" />
+    <link rel="stylesheet" href="../css/confirm-modal.css" />
+</head>
+
+<body>
+    <header class="header">
+        <button id="back-btn" class="back-btn" type="button" aria-label="뒤로가기">←</button>
+        <h1 class="header-title">아무 말 대잔치</h1>
+
+        <button id="profile-menu-btn" class="profile-menu-btn" type="button">
+            <img id="header-profile-image" src="../assets/default-profile.png" alt="프로필 이미지" />
+        </button>
+
+        <nav id="profile-dropdown" class="profile-dropdown">
+            <a href="./edit-profile.html">회원정보수정</a>
+            <a href="./edit-password.html">비밀번호수정</a>
+            <button id="logout-btn" type="button">로그아웃</button>
+        </nav>
+    </header>
+
+    <main class="post-detail-page">
+        <article class="post-detail">
+            <section class="post-header">
+                <h2 id="post-title" class="post-title"></h2>
+
+                <div class="post-meta-row">
+                    <div class="author-info">
+                        <img id="author-profile-image" class="author-profile-image" src="" alt="작성자 프로필 이미지" />
+                        <strong id="author" class="author"></strong>
+                        <time id="post-created-at" class="post-created-at"></time>
+                    </div>
+
+                    <div id="post-action-buttons" class="post-action-buttons">
+                        <button id="edit-post-btn" type="button">수정</button>
+                        <button id="delete-post-btn" type="button">삭제</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="post-body">
+                <img id="post-image" class="post-image" src="" alt="게시글 이미지" />
+                <p id="post-content" class="post-content"></p>
+            </section>
+
+            <section class="post-stats">
+                <button class="stat-box" id="like-btn">
+                    <strong id="like-count">0</strong>
+                    <span>좋아요수</span>
+                </button>
+
+                <div class="stat-box">
+                    <strong id="view-count">0</strong>
+                    <span>조회수</span>
+                </div>
+
+                <div class="stat-box">
+                    <strong id="comment-count">0</strong>
+                    <span>댓글</span>
+                </div>
+            </section>
+        </article>
+
+        <section class="comment-write-section">
+            <form id="comment-form">
+                <textarea id="comment-content" name="content" placeholder="댓글을 남겨주세요!"></textarea>
+
+                <button id="comment-submit-btn" type="submit" disabled>
+                    댓글 등록
+                </button>
+            </form>
+        </section>
+
+        <section id="comment-list" class="comment-list"></section>
+
+        <template id="comment-template">
+            <article class="comment-item">
+                <div class="comment-meta-row">
+                    <div class="comment-author-info">
+                        <img class="comment-author-profile-image" src="" alt="댓글 작성자 프로필 이미지" />
+                        <strong class="comment-author"></strong>
+                        <time class="comment-created-at"></time>
+                    </div>
+
+                    <div class="comment-action-buttons">
+                        <button class="comment-edit-btn" type="button">수정</button>
+                        <button class="comment-delete-btn" type="button">삭제</button>
+                    </div>
+                </div>
+
+                <p class="comment-content"></p>
+            </article>
+        </template>
+    </main>
+
+    <script type="module" src="../js/post.js"></script>
+</body>
+
+</html>
