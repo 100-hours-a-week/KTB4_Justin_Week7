@@ -1,6 +1,9 @@
 import { initProfileDropdown } from "./components/header.js";
+import { requireLogin } from "./components/authGuard.js";
 import { formatDate, formatCount, sortByNewest } from "./components/formatHelper.js";
 import { getPosts } from "../apis/postApi.js";
+
+if (!requireLogin()) throw new Error();
 
 initProfileDropdown();
 
@@ -9,6 +12,7 @@ const postList = document.querySelector("#post-list");
 const postCardTemplate = document.querySelector("#post-card-template");
 
 writePostButton.addEventListener("click", () => {
+    if (!requireLogin()) return;
     location.href = "./make-post.html";
 });
 
@@ -41,11 +45,6 @@ async function loadPosts() {
 postList.addEventListener("click", (event) => {
     const postLink = event.target.closest(".post-link");
     if (!postLink) return;
-
-    if (!localStorage.getItem("userId")) {
-        location.href = "./login.html";
-        return;
-    }
 
     const postCard = postLink.closest(".post-card");
     const postId = postCard.dataset.postId;

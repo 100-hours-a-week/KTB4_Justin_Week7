@@ -62,10 +62,17 @@ function ensureModal() {
     });
 
     modal.addEventListener("click", (event) => {
-        if (event.target === modal) return;
+        if (event.target === modal) {
+            closeConfirmModal();
+        }
     });
 }
 
+function handleKeydown(event) {
+    if (event.key === "Escape") {
+        closeConfirmModal();
+    }
+}
 export function openConfirmModal({ title, description = DEFAULT_DESCRIPTION, onConfirm: confirmCallback }) {
     ensureModal();
 
@@ -75,7 +82,10 @@ export function openConfirmModal({ title, description = DEFAULT_DESCRIPTION, onC
 
     modal.hidden = false;
     lockBodyScroll();
-    confirmButton.focus();
+confirmButton.focus();
+
+    document.addEventListener("keydown", handleKeydown);
+
 }
 
 export function closeConfirmModal() {
@@ -84,4 +94,7 @@ export function closeConfirmModal() {
     modal.hidden = true;
     unlockBodyScroll();
     onConfirm = null;
+
+    document.removeEventListener("keydown", handleKeydown);
+
 }

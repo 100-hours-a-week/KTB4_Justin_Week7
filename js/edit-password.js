@@ -1,6 +1,9 @@
 import { initProfileDropdown } from "./components/header.js";
+import { requireLogin } from "./components/authGuard.js";
 import { updatePassword } from "../apis/userApi.js";
 import { getApiErrorMessage } from "./components/apiError.js";
+
+if (!requireLogin()) throw new Error();
 
 initProfileDropdown();
 

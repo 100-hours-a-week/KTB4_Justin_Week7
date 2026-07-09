@@ -1,8 +1,11 @@
 import { initProfileDropdown, setHeaderProfileImage } from "./components/header.js";
+import { requireLogin } from "./components/authGuard.js";
 import { getUser, updateUser, deleteUser } from "../apis/userApi.js";
 import { uploadImage } from "../apis/uploadApi.js";
 import { getApiErrorMessage } from "./components/apiError.js";
 import { openConfirmModal } from "./components/confirmModal.js";
+
+if (!requireLogin()) throw new Error();
 
 initProfileDropdown();
 
@@ -16,13 +19,18 @@ const nicknameInput = document.querySelector("#nickname");
 const toast = document.querySelector("#toast");
 
 let profileFile = null;
+let profileUrl = "";
 let profileImage = "";
 
 profileImageInput.addEventListener("change", () => {
     profileFile = profileImageInput.files[0];
     if (!profileFile) return;
 
-    profilePreview.src = URL.createObjectURL(profileFile);
+    if (profileUrl) URL.revokeObjectURL(profileUrl);
+    
+
+    profileUrl = URL.createObjectURL(profileFile);
+    profilePreview.src = profileUrl;
 });
 
 editProfileForm.addEventListener("submit", async (event) => {
@@ -39,11 +47,15 @@ editProfileForm.addEventListener("submit", async (event) => {
             profile_image: profileImage,
         };
 
-        await updateUser(userId, request);
+        const response = await updateUser(userId, request);
+        const updatedUser = response.data;
 
         profileFile = null;
+        profileImage = updatedUser.profile_image;
+        localStorage.setItem("nickname", updatedUser.nickname);
         localStorage.setItem("profileImage", profileImage);
         setHeaderProfileImage(profileImage);
+        profilePreview.src = profileImage;
 
         toast.hidden = false;
         setTimeout(() => {
@@ -79,7 +91,7 @@ async function loadUser() {
         const response = await getUser(userId);
         const user = response.data;
 
-        emailInput.value = user.email ?? "";
+        emailInput.textContent = user.email ?? "";
         nicknameInput.value = user.nickname;
         profileImage = user.profile_image;
         profilePreview.src = user.profile_image;

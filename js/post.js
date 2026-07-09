@@ -1,10 +1,13 @@
 import { initProfileDropdown } from "./components/header.js";
+import { requireLogin } from "./components/authGuard.js";
 import { openConfirmModal } from "./components/confirmModal.js";
 import { formatDate, formatCount, sortByNewest } from "./components/formatHelper.js";
 import { getApiErrorMessage } from "./components/apiError.js";
 import { getPost, deletePost } from "../apis/postApi.js";
 import { getComments, createComment, deleteComment, updateComment } from "../apis/commentApi.js";
 import { likePost, unlikePost } from "../apis/postLikeApi.js";
+
+if (!requireLogin()) throw new Error();
 
 initProfileDropdown();
 
@@ -66,14 +69,12 @@ if (!postId) {
 
     likeButton.addEventListener("click", async () => {
         try {
-            const request = { user_id: userId };
-
             if (isLiked) {
-                await unlikePost(postId, request);
+                await unlikePost(postId);
                 currentLikeCount -= 1;
                 isLiked = false;
             } else {
-                await likePost(postId, request);
+                await likePost(postId);
                 currentLikeCount += 1;
                 isLiked = true;
             }
@@ -192,7 +193,7 @@ function renderLikeState() {
 async function loadPost() {
     try {
         const [postResponse, commentsResponse] = await Promise.all([
-            getPost(postId, userId),
+            getPost(postId),
             getComments(postId),
         ]);
 
@@ -206,7 +207,6 @@ async function loadPost() {
 async function submitComment() {
     try {
         const request = {
-            user_id: userId,
             content: commentContent.value.trim(),
         };
 
@@ -223,8 +223,7 @@ async function submitComment() {
 
 async function removeComment(commentId) {
     try {
-        const request = { user_id: userId };
-        await deleteComment(postId, commentId, request);
+        await deleteComment(postId, commentId);
         loadPost();
     } catch (error) {
         alert(getApiErrorMessage(error));
@@ -234,7 +233,6 @@ async function removeComment(commentId) {
 async function editComment(commentId) {
     try {
         const request = {
-            user_id: userId,
             content: commentContent.value.trim(),
         };
 
@@ -253,8 +251,7 @@ async function editComment(commentId) {
 
 async function removePost() {
     try {
-        const request = { user_id: userId };
-        await deletePost(postId, request);
+        await deletePost(postId);
         location.replace("./posts.html");
     } catch (error) {
         alert(getApiErrorMessage(error));

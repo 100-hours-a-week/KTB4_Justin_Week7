@@ -66,6 +66,7 @@ export function initProfileDropdown() {
       localStorage.removeItem("userId");
       localStorage.removeItem("nickname");
       localStorage.removeItem("profileImage");
+      localStorage.removeItem("accessToken");
       location.href = "./login.html";
     });
   }

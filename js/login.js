@@ -72,7 +72,6 @@ loginForm.addEventListener("submit", async (event) => {
             email: emailInput.value.trim(),
             password: passwordInput.value,
         });
-
         if (result?.data.id) {
             localStorage.setItem("userId", result.data.id);
         }
@@ -82,7 +81,9 @@ loginForm.addEventListener("submit", async (event) => {
         if (result?.data.profile_image) {
             localStorage.setItem("profileImage", result.data.profile_image);
         }
-
+        if (result?.data.access_token) {
+            localStorage.setItem("accessToken", result.data.access_token);
+        }
         location.href = "./posts.html";
     } catch (error) {
         helper.setMessage(`* ${getApiErrorMessage(error)}`);

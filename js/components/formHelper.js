@@ -6,7 +6,7 @@ export const HELPER_DEFAULTS = {
     profile: "* 프로필 사진을 추가해주세요.",
 };
 
-export function createFormHelper(element, defaultText){
+export function createFormHelper(element, defaultText) {
     if (!element || !defaultText) return null;
 
     element.textContent = defaultText;

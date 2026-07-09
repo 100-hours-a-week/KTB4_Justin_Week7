@@ -8,8 +8,8 @@ export const createComment = (postId, request) => {
     return apiRequest(`/posts/${postId}/comments`, "POST", request);
 };
 
-export const deleteComment = (postId, commentId, request) => {
-    return apiRequest(`/posts/${postId}/comments/${commentId}`, "DELETE", request);
+export const deleteComment = (postId, commentId) => {
+    return apiRequest(`/posts/${postId}/comments/${commentId}`, "DELETE");
 };
 
 export const updateComment = (postId, commentId, request) => {

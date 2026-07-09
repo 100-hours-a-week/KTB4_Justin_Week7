@@ -34,7 +34,6 @@
           name="title"
           type="text"
           maxlength="26"
-          value="제목 1"
           required
         />
       </div>
@@ -45,7 +44,7 @@
           id="content"
           name="content"
           required
-        >무엇을 얘기할까요? 아무말이라면, 삶은 항상 놀라운 모험이라고 생각합니다.</textarea>
+        ></textarea>
       </div>
 
       <p id="helper-text" class="helper-text">
@@ -63,13 +62,11 @@
             accept="image/*"
           />
 
-          <span id="current-file-name" class="current-file-name">
-            기존 파일 명
-          </span>
+          <span id="current-file-name" class="current-file-name"></span>
         </div>
       </div>
 
-      <button id="submit-btn" class="submit-btn" type="submit">
+      <button id="submit-btn" class="submit-btn" type="submit" disabled>
         수정하기
       </button>
     </form>

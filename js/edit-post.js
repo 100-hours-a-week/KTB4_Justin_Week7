@@ -1,7 +1,10 @@
 import { initProfileDropdown } from "./components/header.js";
+import { requireLogin } from "./components/authGuard.js";
 import { getPost, updatePost } from "../apis/postApi.js";
 import { uploadImage } from "../apis/uploadApi.js";
 import { getApiErrorMessage } from "./components/apiError.js";
+
+if (!requireLogin()) throw new Error();
 
 initProfileDropdown();
 
@@ -13,7 +16,6 @@ const imageInput = document.querySelector("#image");
 const currentFileName = document.querySelector("#current-file-name");
 const submitButton = document.querySelector("#submit-btn");
 
-const userId = Number(localStorage.getItem("userId"));
 const params = new URLSearchParams(location.search);
 const postId = params.get("id");
 
@@ -48,7 +50,7 @@ function getFileNameFromUrl(url) {
 
 async function loadPost() {
     try {
-        const response = await getPost(postId, userId);
+        const response = await getPost(postId);
 
         titleInput.value = response.data.title;
         contentInput.value = response.data.content;
@@ -70,7 +72,6 @@ postForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     const request = {
-        user_id: userId,
         title: titleInput.value.trim(),
         content: contentInput.value.trim(),
     };
