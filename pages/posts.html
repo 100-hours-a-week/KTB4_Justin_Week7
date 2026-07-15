@@ -4,59 +4,90 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Posts</title>
+  <title>TuneLog</title>
   <link rel="stylesheet" href="../css/header.css" />
   <link rel="stylesheet" href="../css/posts.css" />
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
 </head>
 
 <body>
-  <header class="header">
-    <h1 class="header-title">아무 말 대잔치</h1>
+  <header class="header posts-header">
+    <div class="header-inner">
+      <button class="brand header-title" type="button" aria-label="게시글 홈으로 이동">
+        <span class="brand-mark" aria-hidden="true">♯</span>
+        <span>TuneLog</span>
+      </button>
 
-    <button id="profile-menu-btn" class="profile-menu-btn" type="button">
-      <img id="header-profile-image" src="../assets/default-profile.png" alt="프로필 이미지" />
-    </button>
+      <nav class="main-nav" aria-label="주요 메뉴">
+        <a class="nav-posts active" href="./posts.html">게시글</a>
+        <button class="nav-search" type="button">검색</button>
+      </nav>
 
-    <nav id="profile-dropdown" class="profile-dropdown">
-      <a href="./edit-profile.html">회원정보수정</a>
-      <a href="./edit-password.html">비밀번호수정</a>
-      <button id="logout-btn" type="button">로그아웃</button>
-    </nav>
+      <div class="header-actions">
+        <button id="header-write-post-btn" class="header-write-btn" type="button">
+          글 작성하기
+        </button>
+
+        <button id="profile-menu-btn" class="profile-menu-btn" type="button" aria-label="프로필 메뉴 열기" aria-expanded="false">
+          <img id="header-profile-image" src="../assets/default-profile.png" alt="프로필 이미지" />
+          <span id="header-nickname" class="header-nickname"></span>
+        </button>
+      </div>
+
+      <nav id="profile-dropdown" class="profile-dropdown" aria-label="프로필 메뉴">
+        <a href="./edit-profile.html">회원정보수정</a>
+        <a href="./edit-password.html">비밀번호수정</a>
+        <button id="logout-btn" type="button">로그아웃</button>
+      </nav>
+    </div>
   </header>
 
   <main class="posts-page">
-    <section class="intro-section">
-      <h2>
-        안녕하세요,<br />
-        아무 말 대잔치 <strong>게시판</strong> 입니다.
-      </h2>
-
-      <button id="write-post-btn" class="write-post-btn" type="button">
-        게시글 작성
-      </button>
+    <section class="search-section" aria-label="게시글 검색">
+      <label class="search-box" for="post-search">
+        <span aria-hidden="true">⌕</span>
+        <input id="post-search" type="search" placeholder="제목, 내용, 작성자로 검색해보세요" autocomplete="off" />
+      </label>
     </section>
 
-    <section id="post-list" class="post-list"></section>
+    <section class="list-toolbar" aria-label="게시글 정렬">
+      <div class="sort-tabs" role="group" aria-label="정렬 기준">
+        <button class="sort-tab active" type="button" data-filter="latest"><span aria-hidden="true">◷</span> 최신 게시글</button>
+        <button class="sort-tab" type="button" data-filter="popular"><span aria-hidden="true">♨</span> 인기 게시글</button>
+        <button class="sort-tab" type="button" data-filter="liked"><span aria-hidden="true">♡</span> 좋아요 모아보기</button>
+      </div>
+      <span class="category-label">전체 게시글 <span aria-hidden="true">⌄</span></span>
+    </section>
+
+    <section id="post-list" class="post-list" aria-live="polite"></section>
+    <p id="post-empty" class="post-empty" hidden>조건에 맞는 게시글이 없습니다.</p>
 
     <template id="post-card-template">
       <article class="post-card">
         <button class="post-link" type="button">
-          <div class="post-content">
-            <div class="post-title-row">
-              <h3 class="post-title"></h3>
-              <time class="post-date"></time>
+          <div class="thumbnail-wrap">
+            <img class="post-thumbnail" src="" alt="" width="600" height="600" />
+            <div class="thumbnail-placeholder" aria-hidden="true"><span>#</span></div>
+            <div class="track-overlay">
+              <span class="track-artist"></span>
+              <strong class="track-title"></strong>
             </div>
-
-            <p class="post-stats">
-              좋아요 <span class="like-count">0</span>
-              댓글 <span class="comment-count">0</span>
-              조회수 <span class="view-count">0</span>
-            </p>
           </div>
 
-          <div class="post-author">
-            <img class="author-profile-image" src="" alt="작성자 프로필 이미지" />
-            <strong class="author"></strong>
+          <div class="post-card-body">
+            <div class="post-card-footer">
+              <div class="post-author">
+                <img class="author-profile-image" src="../assets/default-profile.png" alt="" />
+                <strong class="author"></strong>
+              </div>
+              <div class="post-stats" aria-label="게시글 통계">
+                <span class="like-stat" title="좋아요">
+                  <i class="like-icon" aria-hidden="true">♡</i>
+                  <b class="like-count">0</b>
+                </span>
+                <span title="댓글">○ <b class="comment-count">0</b></span>
+              </div>
+            </div>
           </div>
         </button>
       </article>

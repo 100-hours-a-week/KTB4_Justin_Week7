@@ -2,10 +2,10 @@ import { initProfileDropdown, setHeaderProfileImage } from "./components/header.
 import { requireLogin } from "./components/authGuard.js";
 import { getUser, updateUser, deleteUser } from "../apis/userApi.js";
 import { uploadImage } from "../apis/uploadApi.js";
-import { getApiErrorMessage } from "./components/apiError.js";
+import { API_ERROR_CODE, getApiErrorMessage } from "./components/apiError.js";
 import { openConfirmModal } from "./components/confirmModal.js";
 
-if (!requireLogin()) throw new Error();
+requireLogin();
 
 initProfileDropdown();
 
@@ -16,25 +16,54 @@ const deleteUserButton = document.querySelector("#delete-user-btn");
 const userId = Number(localStorage.getItem("userId"));
 const emailInput = document.querySelector("#email");
 const nicknameInput = document.querySelector("#nickname");
+const helperText = document.querySelector("#helper-text");
+const submitButton = document.querySelector("#submit-btn");
 const toast = document.querySelector("#toast");
 
 let profileFile = null;
 let profileUrl = "";
 let profileImage = "";
 
+function nicknameError() {
+    const nickname = nicknameInput.value;
+
+    if (!nickname.trim()) return "* 닉네임을 입력해주세요.";
+    if (/\s/.test(nickname)) return "* 띄어쓰기를 없애주세요.";
+    if (nickname.length > 10) return "* 닉네임은 최대 10자까지 작성 가능합니다.";
+
+    return null;
+}
+
+function isValid() {
+    return !nicknameError();
+}
+
+function refreshButton() {
+    submitButton.disabled = !isValid();
+}
+
+function showNicknameError() {
+    helperText.textContent = nicknameError() || "";
+    refreshButton();
+}
+
+nicknameInput.addEventListener("input", refreshButton);
+nicknameInput.addEventListener("blur", showNicknameError);
+
 profileImageInput.addEventListener("change", () => {
     profileFile = profileImageInput.files[0];
     if (!profileFile) return;
 
     if (profileUrl) URL.revokeObjectURL(profileUrl);
-    
-
     profileUrl = URL.createObjectURL(profileFile);
     profilePreview.src = profileUrl;
 });
 
 editProfileForm.addEventListener("submit", async (event) => {
     event.preventDefault();
+
+    showNicknameError();
+    if (!isValid()) return;
 
     try {
         if (profileFile && profileFile.size > 0) {
@@ -62,6 +91,11 @@ editProfileForm.addEventListener("submit", async (event) => {
             toast.hidden = true;
         }, 2000);
     } catch (error) {
+        if (error.message === API_ERROR_CODE.NICKNAME_ALREADY_EXISTS) {
+            helperText.textContent = `* ${getApiErrorMessage(error)}`;
+            return;
+        }
+
         alert(getApiErrorMessage(error));
     }
 });
@@ -95,6 +129,7 @@ async function loadUser() {
         nicknameInput.value = user.nickname;
         profileImage = user.profile_image;
         profilePreview.src = user.profile_image;
+        showNicknameError();
     } catch (error) {
         alert(getApiErrorMessage(error));
     }

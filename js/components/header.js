@@ -28,19 +28,26 @@ async function initHeaderProfileImage() {
   }
 }
 
+function initHeaderNickname() {
+  const nickname = document.querySelector("#header-nickname");
+  if (!nickname) return;
+
+  nickname.textContent = localStorage.getItem("nickname") || "";
+}
+
 export function initHeaderHome() {
   const title = document.querySelector(".header-title");
-  if (!title || !localStorage.getItem("userId")) return;
+  if (!title) return;
 
   title.classList.add("header-home-link");
-  title.addEventListener("click", () => {
+  title.addEventListener("click", (event) => {
+    event.preventDefault();
     location.href = "./posts.html";
   });
 }
 
 export function initProfileDropdown() {
   initHeaderHome();
-  initHeaderProfileImage();
 
   const profileButton = document.querySelector("#profile-menu-btn, #profile-btn");
   const dropdown = document.querySelector("#profile-dropdown");
@@ -48,13 +55,30 @@ export function initProfileDropdown() {
 
   if (!profileButton || !dropdown) return;
 
+  if (!localStorage.getItem("userId")) {
+    profileButton.hidden = true;
+    dropdown.classList.remove("open");
+
+    const loginLink = document.createElement("a");
+    loginLink.className = "header-login-link";
+    loginLink.href = "./login.html";
+    loginLink.textContent = "로그인하기";
+    profileButton.parentElement.appendChild(loginLink);
+    return;
+  }
+
+  initHeaderProfileImage();
+  initHeaderNickname();
+
   profileButton.addEventListener("click", (event) => {
     event.stopPropagation();
     dropdown.classList.toggle("open");
+    profileButton.setAttribute("aria-expanded", String(dropdown.classList.contains("open")));
   });
 
   document.addEventListener("click", () => {
     dropdown.classList.remove("open");
+    profileButton.setAttribute("aria-expanded", "false");
   });
 
   dropdown.addEventListener("click", (event) => {
@@ -67,7 +91,7 @@ export function initProfileDropdown() {
       localStorage.removeItem("nickname");
       localStorage.removeItem("profileImage");
       localStorage.removeItem("accessToken");
-      location.href = "./login.html";
+      location.href = "./posts.html";
     });
   }
 }

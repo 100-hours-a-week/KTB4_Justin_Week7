@@ -17,6 +17,7 @@
   padding: 32px 24px 24px;
   border-radius: 16px;
   background: #fff;
+  box-shadow: 0 20px 60px rgba(20, 19, 35, .24);
   text-align: center;
 }
 
@@ -52,11 +53,11 @@
 }
 
 .confirm-modal__cancel {
-  background: #222;
-  color: #fff;
+  background: #f0f0f4;
+  color: #34343d;
 }
 
 .confirm-modal__confirm {
-  background: #c7b1f7;
-  color: #000;
+  background: #6251ed;
+  color: #fff;
 }

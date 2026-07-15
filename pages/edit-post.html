@@ -3,24 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>edit post</title>
+  <title>게시글 수정 | TuneLog</title>
   <link rel="stylesheet" href="../css/header.css" />
   <link rel="stylesheet" href="../css/edit-post.css" />
+  <link rel="stylesheet" href="../css/form-pages.css" />
 </head>
 <body>
-  <header class="header">
-    <button id="back-btn" class="back-btn" type="button" aria-label="뒤로가기">←</button>
-    <h1 class="header-title">아무 말 대잔치</h1>
-
-    <button id="profile-menu-btn" class="profile-menu-btn" type="button">
-      <img id="header-profile-image" src="../assets/default-profile.png" alt="프로필 이미지" />
-    </button>
-
-    <nav id="profile-dropdown" class="profile-dropdown">
-      <a href="./edit-profile.html">회원정보수정</a>
-      <a href="./edit-password.html">비밀번호수정</a>
-      <button id="logout-btn" type="button">로그아웃</button>
-    </nav>
+  <header class="header posts-header">
+    <div class="header-inner">
+      <button id="back-btn" class="header-back-btn" type="button" aria-label="뒤로가기">←</button>
+      <button class="brand header-title" type="button" aria-label="게시글 홈으로 이동"><span class="brand-mark" aria-hidden="true">♯</span><span>TuneLog</span></button>
+      <nav class="main-nav" aria-label="주요 메뉴"><a class="nav-posts active" href="./posts.html">게시글</a><button class="nav-search" type="button">검색</button></nav>
+      <div class="header-actions"><a class="header-write-btn" href="./make-post.html">글 작성하기</a><button id="profile-menu-btn" class="profile-menu-btn" type="button" aria-label="프로필 메뉴 열기" aria-expanded="false"><img id="header-profile-image" src="../assets/default-profile.png" alt="프로필 이미지" /><span id="header-nickname" class="header-nickname"></span></button></div>
+      <nav id="profile-dropdown" class="profile-dropdown" aria-label="프로필 메뉴"><a href="./edit-profile.html">회원정보수정</a><a href="./edit-password.html">비밀번호수정</a><button id="logout-btn" type="button">로그아웃</button></nav>
+    </div>
   </header>
 
   <main class="edit-post-page">
@@ -34,6 +30,7 @@
           name="title"
           type="text"
           maxlength="26"
+          placeholder="가수 - 제목 형태로 입력해주세요"
           required
         />
       </div>
@@ -52,7 +49,7 @@
       </p>
 
       <div class="form-group image-group">
-        <label for="image">이미지</label>
+        <label for="image">이미지 (1개)</label>
 
         <div class="file-row">
           <input

@@ -1,13 +1,10 @@
 import { initProfileDropdown } from "./components/header.js";
-import { requireLogin } from "./components/authGuard.js";
 import { openConfirmModal } from "./components/confirmModal.js";
 import { formatDate, formatCount, sortByNewest } from "./components/formatHelper.js";
-import { getApiErrorMessage } from "./components/apiError.js";
+import { API_ERROR_CODE, getApiErrorMessage } from "./components/apiError.js";
 import { getPost, deletePost } from "../apis/postApi.js";
 import { getComments, createComment, deleteComment, updateComment } from "../apis/commentApi.js";
 import { likePost, unlikePost } from "../apis/postLikeApi.js";
-
-if (!requireLogin()) throw new Error();
 
 initProfileDropdown();
 
@@ -81,8 +78,14 @@ if (!postId) {
 
             renderLikeState();
         } catch (error) {
-            if (error.message === "already_liked") {
+            if (error.message === API_ERROR_CODE.ALREADY_LIKED) {
                 isLiked = true;
+                renderLikeState();
+                return;
+            }
+
+            if (error.message === API_ERROR_CODE.LIKE_NOT_FOUND) {
+                isLiked = false;
                 renderLikeState();
                 return;
             }
@@ -141,15 +144,22 @@ function renderPost(post) {
     renderLikeState();
 
     const postImage = document.querySelector("#post-image");
+    const postImagePlaceholder = document.querySelector("#post-image-placeholder");
     const profileImage = document.querySelector("#author-profile-image");
     const actionButtons = document.querySelector(".post-action-buttons");
 
-    const imageUrl = post.image_urls?.[0];
+    const imageUrl = post.image_url;
     if (imageUrl) {
         postImage.src = imageUrl;
         postImage.hidden = false;
+        postImagePlaceholder.hidden = true;
+        postImage.addEventListener("error", () => {
+            postImage.hidden = true;
+            postImagePlaceholder.hidden = false;
+        }, { once: true });
     } else {
         postImage.hidden = true;
+        postImagePlaceholder.hidden = false;
     }
 
     profileImage.src = post.author_profile_image;
@@ -200,6 +210,12 @@ async function loadPost() {
         renderPost(postResponse.data);
         renderComments(sortByNewest(commentsResponse.data));
     } catch (error) {
+        if (error.message === API_ERROR_CODE.POST_NOT_FOUND) {
+            alert(getApiErrorMessage(error));
+            location.replace("./posts.html");
+            return;
+        }
+
         alert(getApiErrorMessage(error));
     }
 }
@@ -218,6 +234,10 @@ async function submitComment() {
         loadPost();
     } catch (error) {
         alert(getApiErrorMessage(error));
+
+        if (error.message === API_ERROR_CODE.POST_NOT_FOUND) {
+            location.replace("./posts.html");
+        }
     }
 }
 
@@ -227,6 +247,10 @@ async function removeComment(commentId) {
         loadPost();
     } catch (error) {
         alert(getApiErrorMessage(error));
+
+        if (error.message === API_ERROR_CODE.COMMENT_NOT_FOUND) {
+            loadPost();
+        }
     }
 }
 
@@ -246,6 +270,14 @@ async function editComment(commentId) {
         loadPost();
     } catch (error) {
         alert(getApiErrorMessage(error));
+
+        if (error.message === API_ERROR_CODE.COMMENT_NOT_FOUND) {
+            editingCommentId = null;
+            commentForm.reset();
+            commentSubmitButton.disabled = true;
+            commentSubmitButton.textContent = "댓글 등록";
+            loadPost();
+        }
     }
 }
 
@@ -255,6 +287,10 @@ async function removePost() {
         location.replace("./posts.html");
     } catch (error) {
         alert(getApiErrorMessage(error));
+
+        if (error.message === API_ERROR_CODE.POST_NOT_FOUND) {
+            location.replace("./posts.html");
+        }
     }
 }
 

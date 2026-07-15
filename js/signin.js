@@ -1,7 +1,7 @@
 import { initProfileDropdown } from "./components/header.js";
 import { signup } from "../apis/authApi.js";
 import { uploadImage } from "../apis/uploadApi.js";
-import { getApiErrorMessage } from "./components/apiError.js";
+import { API_ERROR_CODE, getApiErrorMessage } from "./components/apiError.js";
 
 initProfileDropdown();
 
@@ -167,8 +167,13 @@ form.addEventListener("submit", async (event) => {
 
         location.href = "./login.html";
     } catch (error) {
-        if (error.message === "user_already_exists") {
+        if (error.message === API_ERROR_CODE.USER_ALREADY_EXISTS) {
             emailHelper.textContent = `*${getApiErrorMessage(error)}`;
+            return;
+        }
+
+        if (error.message === API_ERROR_CODE.NICKNAME_ALREADY_EXISTS) {
+            nicknameHelper.textContent = `*${getApiErrorMessage(error)}`;
             return;
         }
 

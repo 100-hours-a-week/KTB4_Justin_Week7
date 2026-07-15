@@ -4,29 +4,28 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>post</title>
+    <title>게시글 | TuneLog</title>
     <link rel="stylesheet" href="../css/header.css" />
     <link rel="stylesheet" href="../css/post.css" />
     <link rel="stylesheet" href="../css/confirm-modal.css" />
 </head>
 
 <body>
-    <header class="header">
-        <button id="back-btn" class="back-btn" type="button" aria-label="뒤로가기">←</button>
-        <h1 class="header-title">아무 말 대잔치</h1>
-
-        <button id="profile-menu-btn" class="profile-menu-btn" type="button">
-            <img id="header-profile-image" src="../assets/default-profile.png" alt="프로필 이미지" />
-        </button>
-
-        <nav id="profile-dropdown" class="profile-dropdown">
-            <a href="./edit-profile.html">회원정보수정</a>
-            <a href="./edit-password.html">비밀번호수정</a>
-            <button id="logout-btn" type="button">로그아웃</button>
-        </nav>
+    <header class="header posts-header">
+        <div class="header-inner">
+            <button class="brand header-title" type="button" aria-label="게시글 홈으로 이동"><span class="brand-mark" aria-hidden="true">♯</span><span>TuneLog</span></button>
+            <nav class="main-nav" aria-label="주요 메뉴"><a class="nav-posts active" href="./posts.html">게시글</a><button class="nav-search" type="button">검색</button></nav>
+            <div class="header-actions"><a class="header-write-btn" href="./make-post.html">글 작성하기</a><button id="profile-menu-btn" class="profile-menu-btn" type="button" aria-label="프로필 메뉴 열기" aria-expanded="false"><img id="header-profile-image" src="../assets/default-profile.png" alt="프로필 이미지" /><span id="header-nickname" class="header-nickname"></span></button></div>
+            <nav id="profile-dropdown" class="profile-dropdown" aria-label="프로필 메뉴"><a href="./edit-profile.html">회원정보수정</a><a href="./edit-password.html">비밀번호수정</a><button id="logout-btn" type="button">로그아웃</button></nav>
+        </div>
     </header>
 
     <main class="post-detail-page">
+        <button id="back-btn" class="post-back-btn" type="button" aria-label="게시글 목록으로 돌아가기">
+            <span aria-hidden="true">←</span>
+            <span>게시글 목록</span>
+        </button>
+
         <article class="post-detail">
             <section class="post-header">
                 <h2 id="post-title" class="post-title"></h2>
@@ -47,6 +46,7 @@
 
             <section class="post-body">
                 <img id="post-image" class="post-image" src="" alt="게시글 이미지" />
+                <div id="post-image-placeholder" class="post-image-placeholder" aria-label="등록된 게시글 이미지 없음" hidden>#</div>
                 <p id="post-content" class="post-content"></p>
             </section>
 

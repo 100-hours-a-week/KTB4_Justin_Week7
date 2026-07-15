@@ -4,8 +4,6 @@ import { createPost } from "../apis/postApi.js";
 import { uploadImage } from "../apis/uploadApi.js";
 import { getApiErrorMessage } from "./components/apiError.js";
 
-if (!requireLogin()) throw new Error();
-
 initProfileDropdown();
 
 const backButton = document.querySelector("#back-btn");
@@ -36,9 +34,9 @@ postForm.addEventListener("submit", async (event) => {
     };
 
     try {
-        if (imageInput.files[0]){
+        if (imageInput.files[0]) {
             const uploaded = await uploadImage(imageInput.files[0]);
-            request.image_urls = [uploaded.data.url];
+            request.image_url = uploaded.data.url;
         }
 
         await createPost(request);
